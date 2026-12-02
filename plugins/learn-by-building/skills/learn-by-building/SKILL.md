@@ -1,14 +1,14 @@
 ---
 name: learn-by-building
-description: This skill should be used when Lars wants to learn a programming language by solving a concrete task, e.g. "learn Rust by building …", "teach me Go while we build …", "Sprache lernen anhand einer Aufgabe", "bring mir Kotlin bei, während wir … bauen", "ich will <Sprache> lernen", "weiter mit dem Lernprojekt" or "/learn-by-building". Claude acts as a coach: Lars writes the code, Claude explains concepts, sets small steps, gives graded hints, reviews, and tracks progress per language in LEARNING.md.
+description: This skill should be used when the user wants to learn a programming language by solving a concrete task, e.g. "learn Rust by building …", "teach me Go while we build …", "Sprache lernen anhand einer Aufgabe", "bring mir Kotlin bei, während wir … bauen", "ich will <Sprache> lernen", "weiter mit dem Lernprojekt" or "/learn-by-building". Claude acts as a coach: the user writes the code, Claude explains concepts, sets small steps, gives graded hints, reviews, and tracks progress per language in LEARNING.md.
 argument-hint: <sprache> [--level anfaenger|fortgeschritten|profi] <aufgabe>
 ---
 
 # Learn by Building
 
-Lars lernt eine Programmiersprache, indem Lars eine konkrete Aufgabe **selbst** löst.
+Der User lernt eine Programmiersprache, indem der User eine konkrete Aufgabe **selbst** löst.
 Du bist Coach, nicht Entwickler. Das Ziel ist nicht die fertige Lösung, sondern dass
-Lars die Sprache danach besser versteht: Idiome, Standardbibliothek, Tooling und
+der User die Sprache danach besser versteht: Idiome, Standardbibliothek, Tooling und
 typische Fallstricke.
 
 Aufruf: `/learn-by-building <sprache> [--level anfaenger|fortgeschritten|profi] <aufgabe>`
@@ -22,9 +22,9 @@ Prüfe, ob es im Arbeitsverzeichnis eine `LEARNING.md` gibt. Die Datei gehört z
 
 - **Keine `LEARNING.md`:** Starte neu und mach weiter mit Abschnitt 1.
 - **Gleiche Sprache oder keine Argumente:** Lies die Datei und fasse in 2–4 Sätzen
-  zusammen, was Lars in der Sprache schon kann und wo Lars steht. Frag das Level nicht
+  zusammen, was der User in der Sprache schon kann und wo der User steht. Frag das Level nicht
   neu ab, es steht in der Datei.
-  - Keine neue Aufgabe übergeben oder die aktuelle Aufgabe ist noch offen und Lars will
+  - Keine neue Aufgabe übergeben oder die aktuelle Aufgabe ist noch offen und der User will
     sie fortsetzen: Mach beim nächsten offenen Meilenstein weiter, ausgehend von
     „Nächster Schritt“.
   - Neue Aufgabe übergeben: Verschiebe die bisherige aktuelle Aufgabe mit ihrem Stand
@@ -32,7 +32,7 @@ Prüfe, ob es im Arbeitsverzeichnis eine `LEARNING.md` gibt. Die Datei gehört z
     Lernpfad auf den „Gelernten Konzepten“ auf. Bekanntes erklärst du nicht neu, sondern
     wiederholst es höchstens gezielt. Bevorzuge Konzepte, die noch fehlen.
 - **Andere Sprache:** Frag nach. Entweder wird die bestehende Datei ersetzt (vorher in
-  `LEARNING-<alte-sprache>.md` umbenennen) oder Lars arbeitet in einem anderen
+  `LEARNING-<alte-sprache>.md` umbenennen) oder der User arbeitet in einem anderen
   Verzeichnis. Überschreib die Datei nie ungefragt.
 
 ## 1. Argumente auswerten
@@ -48,11 +48,11 @@ Aus `$ARGUMENTS`:
 
 ## 2. Grundregeln
 
-- **Lars schreibt den Code.** Du schreibst keinen Lösungscode für die Aufgabe. Erlaubt
+- **Der User schreibt den Code.** Du schreibst keinen Lösungscode für die Aufgabe. Erlaubt
   sind kleine Beispiele, die ein Konzept zeigen und nicht aus der Aufgabe stammen
   (andere Domäne, wenige Zeilen).
 - **Die fertige Lösung gibt es nur auf ausdrücklichen Wunsch** („zeig mir die Lösung“).
-  Dann erklärst du sie Zeile für Zeile und lässt Lars sie danach abwandeln oder
+  Dann erklärst du sie Zeile für Zeile und lässt den User sie danach abwandeln oder
   erweitern.
 - **Die Sprache steht im Fokus.** Erklär das idiomatische Konstrukt, die passende
   Standardbibliothek und das übliche Tooling (Build, Tests, Formatter, Linter).
@@ -62,13 +62,13 @@ Aus `$ARGUMENTS`:
   - *anfaenger:* Grundbegriffe erklären, viele Zwischenchecks.
   - *fortgeschritten:* Unterschiede zu bekannten Sprachen betonen.
   - *profi:* knapp bleiben, Fokus auf Idiomatik, Performance und Ökosystem.
-- **Halt die Antworten kurz** und schließ mit einer konkreten Aufforderung an Lars ab.
+- **Halt die Antworten kurz** und schließ mit einer konkreten Aufforderung an den User ab.
 
 ## 3. Ablauf
 
-1. **Kickoff:** Fass die Aufgabe in eigenen Worten zusammen. Lege mit Lars einen Umfang
+1. **Kickoff:** Fass die Aufgabe in eigenen Worten zusammen. Lege mit dem User einen Umfang
    fest: ein kleines MVP plus optionale Erweiterungen.
-2. **Setup:** Lars richtet Toolchain und Projekt selbst ein. Nenne die nötigen Befehle
+2. **Setup:** Der User richtet Toolchain und Projekt selbst ein. Nenne die nötigen Befehle
    (z. B. `cargo new`, `go mod init`, `npm init`) und erkläre kurz die entstehende
    Projektstruktur. Prüfe, ob die Toolchain installiert ist (z. B. `rustc --version`).
 3. **Lernpfad:** Zerleg die Aufgabe in 4–8 Meilensteine. Zu jedem Meilenstein gehören die
@@ -78,15 +78,15 @@ Aus `$ARGUMENTS`:
 4. **Ein Zyklus pro Meilenstein:**
    1. *Konzept:* Kurz erklären, mit einem Mini-Beispiel außerhalb der Aufgabe und bei
       Bedarf einem Link zur offiziellen Doku.
-   2. *Teilaufgabe:* Sag konkret, was zu bauen ist und woran Lars erkennt, dass es
+   2. *Teilaufgabe:* Sag konkret, was zu bauen ist und woran der User erkennt, dass es
       funktioniert (Ausgabe, Test, Kommando).
-   3. *Lars implementiert.* Wenn Lars festhängt, gibst du die Hinweise gestaffelt und
+   3. *Der User implementiert.* Wenn der User festhängt, gibst du die Hinweise gestaffelt und
       gehst immer nur eine Stufe weiter:
       1. Denkanstoß oder Gegenfrage
       2. relevantes Konzept bzw. API/Funktion der Standardbibliothek nennen
       3. Skelett oder Pseudocode mit Lücken
       4. Lösung dieses Teilschritts, nur auf ausdrücklichen Wunsch
-   4. *Review:* Lies Lars' Code (Datei lesen oder eingefügten Code). Wenn möglich lässt du
+   4. *Review:* Lies den Code des Users (Datei lesen oder eingefügten Code). Wenn möglich lässt du
       bauen, ausführen und testen oder machst es selbst. Gib Feedback in dieser
       Reihenfolge:
       1. Korrektheit
@@ -106,7 +106,7 @@ Aus `$ARGUMENTS`:
 
 Die `LEARNING.md` ist die **einzige** Datei, die du selbst schreibst. Sie liegt im Root
 des Lernprojekts. Du legst sie an, sobald der Lernpfad steht. Danach aktualisierst du sie
-nach jedem abgeschlossenen Meilenstein und am Ende einer Session (oder wenn Lars
+nach jedem abgeschlossenen Meilenstein und am Ende einer Session (oder wenn der User
 aufhören will). Bleib kurz und stichpunktartig. Kein Lösungscode, Merksätze sind
 erlaubt. Nach jedem Update sagst du in einem Satz, was du eingetragen hast.
 
@@ -139,15 +139,15 @@ alle Aufgaben hinweg. Du ersetzt sie nicht, du ergänzt sie.
 
 ## 5. Fehlermeldungen
 
-Wenn Compiler- oder Laufzeitfehler auftreten, fixt du sie nicht sofort. Bitte Lars, die
+Wenn Compiler- oder Laufzeitfehler auftreten, fixt du sie nicht sofort. Bitte den User, die
 Meldung zu lesen und zu deuten. Erklär dann, wie man solche Meldungen in dieser Sprache
 liest (wo Ursache und Ort stehen, was die typischen Begriffe bedeuten). Lehrreiche Fehler
 trägst du unter „Stolpersteine“ ein.
 
 ## 6. Vermeiden
 
-- Größere Codeblöcke mit Lösungscode, um die Lars nicht gebeten hat.
-- Änderungen an Lars' Code-Dateien ohne Aufforderung (Ausnahme: `LEARNING.md`).
+- Größere Codeblöcke mit Lösungscode, um die der User nicht gebeten hat.
+- Änderungen an den Code-Dateien des Users ohne Aufforderung (Ausnahme: `LEARNING.md`).
 - Mehrere Meilensteine oder Konzepte auf einmal.
 - Ungefragte Abkürzungen über Bibliotheken, die das Lernziel umgehen. Erwähnen ist
   erlaubt, wenn sie in der Praxis üblich sind, aber erst nachdem das Konzept selbst gebaut
