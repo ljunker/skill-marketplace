@@ -20,6 +20,17 @@ Updates holen:
 | Plugin | Beschreibung |
 | --- | --- |
 | `example-skill` | Vorlage für neue Skills |
+| `learn-by-building` | Programmiersprache anhand einer Aufgabe lernen – du schreibst den Code, Claude coacht. Fortschritt pro Sprache in `LEARNING.md`. |
+
+### learn-by-building
+
+```
+/plugin install learn-by-building@ljunker-skills
+/learn-by-building rust --level anfaenger Schreibe einen CLI-Wortzähler für Textdateien
+```
+
+- `<sprache>` (Pflicht), `--level anfaenger|fortgeschritten|profi` (optional), danach die Aufgabe.
+- Ein erneuter Aufruf im selben Verzeichnis setzt anhand der `LEARNING.md` fort, auch mit einer neuen Aufgabe in derselben Sprache.
 
 ## Aufbau
 
