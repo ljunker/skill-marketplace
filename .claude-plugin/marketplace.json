@@ -1,0 +1,20 @@
+{
+  "name": "ljunker-skills",
+  "owner": {
+    "name": "Lars Junker"
+  },
+  "metadata": {
+    "description": "Persönlicher Marketplace für Lars' Claude Skills – ein Plugin pro Skill.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "example-skill",
+      "source": "./plugins/example-skill",
+      "description": "Vorlage für neue Skills – zum Kopieren und Anpassen.",
+      "version": "0.1.0",
+      "category": "template",
+      "keywords": ["template", "example"]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "name": "example-skill",
+  "description": "Vorlage für neue Skills – zum Kopieren und Anpassen.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Lars Junker"
+  },
+  "license": "MIT"
+}
