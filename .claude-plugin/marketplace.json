@@ -20,7 +20,7 @@
       "name": "learn-by-building",
       "source": "./plugins/learn-by-building",
       "description": "Programmiersprache lernen, indem du eine Aufgabe selbst löst – Claude coacht, erklärt und reviewt, statt die Lösung zu schreiben.",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "category": "learning",
       "keywords": ["learning", "programming", "tutor", "coding"]
     }
