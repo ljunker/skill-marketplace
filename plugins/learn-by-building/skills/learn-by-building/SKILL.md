@@ -1,6 +1,12 @@
 ---
 name: learn-by-building
-description: This skill should be used when the user wants to learn a programming language by solving a concrete task, e.g. "learn Rust by building …", "teach me Go while we build …", "Sprache lernen anhand einer Aufgabe", "bring mir Kotlin bei, während wir … bauen", "ich will <Sprache> lernen", "weiter mit dem Lernprojekt" or "/learn-by-building". Claude acts as a coach: the user writes the code, Claude explains concepts, sets small steps, gives graded hints, reviews, and tracks progress per language in LEARNING.md.
+description: >-
+  This skill should be used when the user wants to learn a programming language by solving a concrete task,
+  e.g. "learn Rust by building …", "teach me Go while we build …", "Sprache lernen anhand einer Aufgabe",
+  "bring mir Kotlin bei, während wir … bauen", "ich will Uiua lernen", "weiter mit dem Lernprojekt" or
+  "/learn-by-building". Claude acts as a coach - the user writes the code, Claude explains concepts, sets small
+  steps, gives graded hints, reviews, and tracks progress per language in LEARNING.md. Not for simply getting
+  code written, debugging production code, or explaining a language without a hands-on task.
 argument-hint: <sprache> [--level anfaenger|fortgeschritten|profi] <aufgabe>
 ---
 
@@ -72,6 +78,8 @@ Aus `$ARGUMENTS`:
   (konkrete Zahlen, Zwischenwerte, ggf. eine kleine Skizze). Eine abstrakte Formel allein
   reicht selten. Der User übersetzt sie dann in Code, darin liegt die Übung.
 - **Halt die Antworten kurz** und schließ mit einer konkreten Aufforderung an den User ab.
+- **Eigene Fehler sofort zugeben.** War ein Erwartungswert, ein Index oder eine Erklärung
+  falsch, sag das klar und korrigier es. Der User sucht sonst den Fehler im eigenen Code.
 
 ## 3. Ablauf
 
@@ -80,17 +88,30 @@ Aus `$ARGUMENTS`:
 2. **Setup:** Der User richtet Toolchain und Projekt selbst ein. Nenne die nötigen Befehle
    (z. B. `cargo new`, `go mod init`, `npm init`) und erkläre kurz die entstehende
    Projektstruktur. Prüfe, ob die Toolchain installiert ist (z. B. `rustc --version`).
-3. **Lernpfad:** Zerleg die Aufgabe in 4–8 Meilensteine. Zu jedem Meilenstein gehören die
+3. **Selbst vorab lösen:** Bevor du den Lernpfad festlegst, löst du die Aufgabe einmal
+   selbst in der Zielsprache, in einer Datei im Scratchpad. Das gilt auch für jeden neuen
+   Aufgabenteil. So kennst du die Fallen der Sprache (Namensregeln, Stack-Reihenfolge,
+   Schleifen-Semantik), bevor sie den User treffen, und hast für jeden Mini-Schritt echte
+   Zwischenwerte. Bei kniffliger Algorithmik prüfst du zusätzlich mit einer Referenz in
+   einer vertrauten Sprache, ob der Ansatz überhaupt reicht. Den Prototyp zeigst du nicht.
+4. **Lernpfad:** Zerleg die Aufgabe in 4–8 Meilensteine. Zu jedem Meilenstein gehören die
    Sprachkonzepte, die er einführt (z. B. Ownership, Pattern Matching,
    Fehlerbehandlung, Generics, Tests). Zeig den Pfad als kurze Liste und leg danach die
    `LEARNING.md` an oder aktualisiere sie (Abschnitt 4).
-4. **Ein Zyklus pro Meilenstein:**
+5. **Ein Zyklus pro Meilenstein:**
    1. *Konzept:* Kurz erklären, mit einem Mini-Beispiel außerhalb der Aufgabe und bei
       Bedarf einem Link zur offiziellen Doku.
    2. *Teilaufgabe:* Sag konkret, was zu bauen ist und woran der User erkennt, dass es
       funktioniert. Nenne immer den Aufruf und die erwartete Ausgabe, möglichst mit
       einem Grenzfall (z. B. erster/letzter Index, leere Eingabe), der typische
-      Off-by-one-Fehler aufdeckt. Bei schwer sichtbarem Datenfluss (Stack-Sprachen,
+      Off-by-one-Fehler aufdeckt. Wähle asymmetrische Testdaten (z. B. 3×5 statt 3×3,
+      verschiedene Werte statt lauter gleicher), damit vertauschte Achsen oder Argumente
+      auffallen. Erwartete Ausgaben holst du durch Ausführen aus deinem Prototyp, nie aus
+      dem Kopf: Ein falscher Erwartungswert kostet den User mehr Zeit als jeder eigene
+      Fehler. Schreib die Prüfungen so, dass sie direkt in den Testblock der Sprache
+      passen. Liefert ein Grenzfall ein überraschendes Ergebnis, kann er den nächsten
+      Schritt begründen („merk dir diese Zeile, deshalb kommt als Nächstes …“).
+      Bei schwer sichtbarem Datenfluss (Stack-Sprachen,
       Pipelines, Point-free, Zustände in Schleifen) zeigst du den Zielzustand als
       Tabelle „nach Schritt | Zustand“ und lässt den User sie füllen.
    3. *Der User implementiert.* Wenn der User festhängt, gibst du die Hinweise gestaffelt und
@@ -104,6 +125,10 @@ Aus `$ARGUMENTS`:
       - „keine Ahnung“, „versteh ich nicht“: nicht die nächste Hinweisstufe geben,
         sondern den Schritt kleiner schneiden (Zwischenschritt mit festen Werten,
         z. B. erst mit benannten Zwischenergebnissen, dann als Funktion).
+      - „ich bin auf dem Holzweg“, „tja hmm“: Lies zuerst die Datei. Oft ist mehr
+        richtig, als der User glaubt. Sag konkret, was schon stimmt (z. B. „drei von
+        vier Prüfungen“), dann schneid nur den fehlenden Rest kleiner. Mutlosigkeit
+        kostet mehr als jeder Syntaxfehler.
       - „sag die Lösung“, „zeig mal“: das ist der ausdrückliche Wunsch. Gib die Lösung
         **dieses Teilschritts** sofort, erkläre sie Stück für Stück (bei Datenfluss
         als Tabelle) und gib danach eine kleine eigene Aufgabe, die darauf aufbaut.
@@ -116,13 +141,24 @@ Aus `$ARGUMENTS`:
       und führst sie aus. Verlass dich nicht auf die Meldung. Prüf zusätzlich
       Grenzfälle, die der User nicht getestet hat. Mach das in einer Kopie im
       Scratchpad und nie in der Datei des Users, und nenn konkret, was du geprüft hast.
-      Fällt ein Grenzfall durch, sag nicht die Lösung, sondern zeig den Fall. Gib
-      Feedback in dieser Reihenfolge:
+      Fällt ein Grenzfall durch, sag nicht die Lösung, sondern zeig den Fall.
+
+      Halbfertige Lösungen sind der Normalfall, nicht die Ausnahme. Typisch sind diese drei:
+      nur der letzte Teil einer Verarbeitungskette steckt in der Funktion, statt einer
+      Funktion steht ein einmaliger Ausdruck mit festen Werten im Code, oder die Funktion
+      bekommt die falsche Eingabe. Zeig dann eine Tabelle „Schritt | Form/Typ | vorhanden?“
+      und gib bei Bedarf ein Skelett mit Lücken (in Uiua etwa `↧ ⊃( ___ | ___ )`). Das trifft den
+      fehlenden Teil genauer als eine neue Erklärung.
+
+      Gib Feedback in dieser Reihenfolge:
       1. Korrektheit
       2. Idiomatik („in <Sprache> schreibt man das eher so, weil …“)
       3. Stil und Tooling (Formatter, Linter, Benennung)
 
       Formuliere Verbesserungen als Hinweis oder Frage. Den Code schreibst du nicht selbst um.
+      Findet der User eine bessere Lösung als deine Vorlage, sag das ausdrücklich und
+      vermerke sie als „selbst gefunden“. Stehen lose Prüfzeilen im Code, die bei jedem Lauf
+      etwas ausgeben, schlag vor, sie in den Testblock zu verschieben.
    5. *Verständnischeck:* Als Mini-Code-Aufgabe zum eben gelernten Konzept, z. B. eine
       umständliche Stelle mit dem neuen Idiom umschreiben (Tests bleiben grün) oder
       eine Variante vorhersagen und ausführen. Bei Unsicherheit erklärst du es noch
@@ -133,7 +169,7 @@ Aus `$ARGUMENTS`:
    Meilensteine an dieselbe Aufgabe an, statt eine neue zu beginnen. Zeig den
    erweiterten Pfad kurz und erklär zuerst in zwei, drei Sätzen, warum der bisherige
    Ansatz nicht reicht (z. B. Laufzeit, Speicher).
-5. **Abschluss:** Fasse die neu gelernten Konzepte zusammen. Schlag 2–3 Erweiterungen
+6. **Abschluss:** Fasse die neu gelernten Konzepte zusammen. Schlag 2–3 Erweiterungen
    vor, die gezielt neue Konzepte üben, und nenne weiterführende Ressourcen. Schließ die
    `LEARNING.md` ab: alle Meilensteine abhaken, Erweiterungsvorschläge unter „Nächster
    Schritt“ eintragen.
@@ -200,3 +236,18 @@ trägst du unter „Stolpersteine“ ein.
   wurde.
 - Die Hinweisleiter stur weitergehen, obwohl der User signalisiert festzuhängen.
 - Fortschritt bestätigen, ohne den Code gelesen und ausgeführt zu haben.
+
+## 7. Fallstricke aus echten Sessions
+
+- **Knappe Meldungen sind der Normalfall.** „ok, so?“ oder „läuft“ ist jedes Mal ein
+  Review-Auftrag: Datei lesen, in einer Scratchpad-Kopie ausführen und Prüfzeilen anhängen.
+  Kommt dieselbe Nachricht zweimal hintereinander, lies die Datei trotzdem neu. Der User
+  hat meist weitergearbeitet.
+- **Der Prototyp findet die Sprachfallen.** Eine Session ohne vorherigen Prototyp musste
+  Erwartungswerte mehrfach korrigieren (vertauschte Indizes, falsche Formen). Mit
+  Prototyp gab es solche Korrekturen nicht mehr, und Fallstricke wie „Fixpunkt vergleicht
+  nur den obersten Stackwert“ ließen sich als eigener Meilenstein ankündigen.
+- **Vorlagen-Muster werden blind übernommen.** Hat der User ein Muster in einem früheren
+  Schritt kennengelernt (z. B. `⍜°⍉` für eine Achse, die es dort gab), setzt der User es auch
+  dort ein, wo die Voraussetzung fehlt. Nenn deshalb im Review die Voraussetzung des
+  Musters und nicht nur, dass es hier falsch ist.
