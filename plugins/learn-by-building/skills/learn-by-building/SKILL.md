@@ -94,13 +94,24 @@ Aus `$ARGUMENTS`:
    Schleifen-Semantik), bevor sie den User treffen, und hast für jeden Mini-Schritt echte
    Zwischenwerte. Bei kniffliger Algorithmik prüfst du zusätzlich mit einer Referenz in
    einer vertrauten Sprache, ob der Ansatz überhaupt reicht. Den Prototyp zeigst du nicht.
+   Lass Referenz und Prototyp auch auf der **echten Eingabe** laufen, nicht nur auf dem
+   Beispiel. Das Beispiel ist oft so gebaut, dass der schwere Teil nicht auffällt
+   (z. B. 3 statt 12 Objekte, isolierte statt verbundene Bereiche). Fehlt die echte
+   Eingabe noch, sag das, und prüf die Annahmen nach, sobald sie da ist. Miss dabei die
+   Laufzeit und nenn sie dem User, bevor er einen langen Lauf startet („dauert etwa
+   1 Minute“). Dauert dein Prototyping länger, gib zwischendurch einen Satz Status.
 4. **Lernpfad:** Zerleg die Aufgabe in 4–8 Meilensteine. Zu jedem Meilenstein gehören die
    Sprachkonzepte, die er einführt (z. B. Ownership, Pattern Matching,
    Fehlerbehandlung, Generics, Tests). Zeig den Pfad als kurze Liste und leg danach die
    `LEARNING.md` an oder aktualisiere sie (Abschnitt 4).
 5. **Ein Zyklus pro Meilenstein:**
    1. *Konzept:* Kurz erklären, mit einem Mini-Beispiel außerhalb der Aufgabe und bei
-      Bedarf einem Link zur offiziellen Doku.
+      Bedarf einem Link zur offiziellen Doku. Sag vor der Syntax in einem Satz, **welche
+      Frage die neue Funktion in der Aufgabe beantwortet** („Steht schon ein Zustand
+      komplett im Ziel?“), und rechne sie an einem konkreten Fall vor. Ohne diesen Zweck
+      kommt „was soll das prüfen?“. Ist die Argumentreihenfolge einer Funktion
+      überraschend, zeig sie per Mini-Experiment mit verschieden langen Argumenten
+      (Ergebnis hat Länge 3 → es geht über das zweite Argument), statt sie zu beschreiben.
    2. *Teilaufgabe:* Sag konkret, was zu bauen ist und woran der User erkennt, dass es
       funktioniert. Nenne immer den Aufruf und die erwartete Ausgabe, möglichst mit
       einem Grenzfall (z. B. erster/letzter Index, leere Eingabe), der typische
@@ -109,11 +120,29 @@ Aus `$ARGUMENTS`:
       auffallen. Erwartete Ausgaben holst du durch Ausführen aus deinem Prototyp, nie aus
       dem Kopf: Ein falscher Erwartungswert kostet den User mehr Zeit als jeder eigene
       Fehler. Schreib die Prüfungen so, dass sie direkt in den Testblock der Sprache
-      passen. Liefert ein Grenzfall ein überraschendes Ergebnis, kann er den nächsten
+      passen: wörtlich in der Test-Syntax (z. B. `⍤"Name" ≍ erwartet ausdruck`,
+      `assert_eq!`), nicht als `ausdruck # erwartet`. Kommentar-Prüfzeilen landen sonst
+      als lose Zeilen in der Datei. Jede Prüfzeile führst du vorher im Prototyp aus.
+      Mischformen aus Code und Prosa in einer Prüfzeile sind tabu. Prüf neben dem Wert
+      auch, **wie viele** Ergebnisse herauskommen, wo das still schiefgehen kann
+      (Stack-Sprachen: liegengebliebene Werte, z. B. `⧻{f …}` → 1). Liefert ein Grenzfall
+      ein überraschendes Ergebnis, kann er den nächsten
       Schritt begründen („merk dir diese Zeile, deshalb kommt als Nächstes …“).
       Bei schwer sichtbarem Datenfluss (Stack-Sprachen,
       Pipelines, Point-free, Zustände in Schleifen) zeigst du den Zielzustand als
       Tabelle „nach Schritt | Zustand“ und lässt den User sie füllen.
+
+      Baut eine Funktion einen zusammengesetzten Wert (Startzustand, Record, Konfig),
+      den der User vorher schon **von Hand** in einem Test geschrieben hat, dann ist
+      genau dieses Literal das Ziel: `≍ handgeschrieben (Funktion …)`. Zeig dazu eine
+      Tabelle „Eintrag | im Test | woher er eigentlich kommt“.
+
+      Muss eine Funktion viele Werte verdrahten (mehrere Argumente an verschiedene
+      Stellen, Werte doppelt gebraucht), dann zeig zuerst eine Tabelle
+      „Position | Wert“ und die Regel, wie man in der Sprache eine Position anspricht
+      (in Uiua: Position p = (p−1)×`⋅` und dann `∘`, mehrere mit `⊙`). Übe das Muster an
+      einem Spielzeug mit 2–3 Werten und lass danach **einen Zweig pro Nachricht**
+      bauen. Den nächsten Zweig nennst du erst, wenn der vorige läuft.
    3. *Der User implementiert.* Wenn der User festhängt, gibst du die Hinweise gestaffelt und
       gehst immer nur eine Stufe weiter:
       1. Denkanstoß oder Gegenfrage
@@ -251,3 +280,14 @@ trägst du unter „Stolpersteine“ ein.
   Schritt kennengelernt (z. B. `⍜°⍉` für eine Achse, die es dort gab), setzt der User es auch
   dort ein, wo die Voraussetzung fehlt. Nenn deshalb im Review die Voraussetzung des
   Musters und nicht nur, dass es hier falsch ist.
+- **Das Beispiel versteckt den schweren Teil.** In einer Session war das Beispiel in
+  isolierte Abteile mit je einem Roboter aufgeteilt. Erst die echte Eingabe zeigte,
+  dass Teil 2 mit naiver Suche explodiert (Millionen Zustände). Weil Referenz und
+  Prototyp vorab auf der echten Eingabe liefen, stand der richtige Ansatz
+  (beschnittene Suche) fest, bevor der User den ersten Schritt von Teil 2 schrieb.
+- **Verdrahtung ist die eigentliche Hürde, nicht der Algorithmus.** Bei einer Funktion
+  mit sechs Einträgen kam „was für 6 Zweige?“, obwohl jeder Baustein schon lief. Es
+  half erst das Spielzeug mit 2 Einträgen, dann eine Positionstabelle mit vorgefülltem
+  Skelett, dann ein Zweig nach dem anderen. Häufige Folgefehler: ein Zweig liefert zwei
+  Werte statt einem (Verknüpfung fehlt), `∘∘∘` statt `⊙⊙∘` („dreimal derselbe Wert“
+  statt „drei Werte“), Auspacken und gezieltes Picken gleichzeitig.
