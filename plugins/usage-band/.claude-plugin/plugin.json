@@ -1,0 +1,10 @@
+{
+  "name": "usage-band",
+  "description": "Zeigt direkt über der Eingabe das 5-Stunden- und 7-Tage-Limit mit Soll-Strich und Hochrechnung, dazu Kontext, Prompt-Cache, letzten Turn und Session-Laufzeit.",
+  "version": "0.2.0",
+  "author": {
+    "name": "Lars Junker"
+  },
+  "license": "MIT",
+  "types": "./types/index.d.ts"
+}

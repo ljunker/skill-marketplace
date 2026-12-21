@@ -21,6 +21,7 @@ Updates holen:
 | --- | --- |
 | `example-skill` | Vorlage für neue Skills |
 | `learn-by-building` | Programmiersprache anhand einer Aufgabe lernen – du schreibst den Code, Claude coacht. Fortschritt pro Sprache in `LEARNING.md`. |
+| `usage-band` | Mod: Zeile über der Eingabe mit 5h-/7d-Usage, Soll-Strich, Hochrechnung, Kontext, Prompt-Cache, letztem Turn und Session-Laufzeit. |
 
 ### learn-by-building
 
@@ -31,6 +32,21 @@ Updates holen:
 
 - `<sprache>` (Pflicht), `--level anfaenger|fortgeschritten|profi` (optional), danach die Aufgabe.
 - Ein erneuter Aufruf im selben Verzeichnis setzt anhand der `LEARNING.md` fort, auch mit einer neuen Aufgabe in derselben Sprache.
+
+### usage-band
+
+```
+/plugin install usage-band@ljunker-skills
+```
+
+Eine Mod (Hooks-Modul, kein Skill): Sie zeichnet direkt über der Eingabe eine Zeile mit
+
+- **5h / 7d**: Balken mit verbrauchten Prozent, freiem Rest und Zeit bis zum Reset. Der senkrechte Strich zeigt, wie viel des Zeitfensters vergangen ist; liegt der Verbrauch rechts davon, färbt sich der Balken als Warnung.
+- **Hochrechnung** beim bisherigen Durchschnittstempo: `✓ reicht` oder `⚠ leer in …`. In den ersten 10 % eines Fensters wird keine Hochrechnung angezeigt.
+- **Ktx**: Füllstand des Kontextfensters, ab 80 % als Warnung.
+- **Prompt-Cache**, Dauer und Tool-Aufrufe des **letzten Turns** und die **Laufzeit der Session**.
+
+Die Werte sind die echten Rate-Limit-Werte der Engine (nur mit Abo, ab der ersten Antwort einer Session). Tests: `claude plugin test plugins/usage-band`.
 
 ## Aufbau
 

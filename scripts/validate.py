@@ -60,8 +60,11 @@ if marketplace:
             if entry.get("version") and manifest.get("version") != entry.get("version"):
                 errors.append(f"{name}: Version in plugin.json und marketplace.json unterschiedlich")
         skills = sorted((plugin_dir / "skills").glob("*/SKILL.md"))
-        if not skills:
-            errors.append(f"{name}: keine skills/*/SKILL.md gefunden")
+        hooks = plugin_dir / "hooks" / "hooks.json"
+        if hooks.is_file():
+            load_json(hooks)
+        if not skills and not hooks.is_file():
+            errors.append(f"{name}: weder skills/*/SKILL.md noch hooks/hooks.json gefunden")
         for skill in skills:
             fm = frontmatter(skill)
             rel = skill.relative_to(ROOT)
@@ -70,7 +73,7 @@ if marketplace:
                     errors.append(f"{rel}: Frontmatter-Feld '{key}' fehlt")
             if fm.get("name") and fm["name"] != skill.parent.name:
                 errors.append(f"{rel}: name '{fm['name']}' passt nicht zum Ordnernamen")
-        print(f"✓ {name}: {len(skills)} Skill(s)")
+        print(f"✓ {name}: {len(skills)} Skill(s)" + (", Hooks-Modul" if hooks.is_file() else ""))
 
 if errors:
     print("\nFehler:", *errors, sep="\n  - ")
