@@ -1,0 +1,10 @@
+{
+  "name": "konnektoren",
+  "description": "Seitenleiste (/konnektoren) mit Schaltern, um Konnektoren (MCP-Server) pro Projekt mit einem Klick ein- und auszuschalten.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Lars Junker"
+  },
+  "license": "MIT",
+  "types": "./types/index.d.ts"
+}

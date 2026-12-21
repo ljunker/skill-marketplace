@@ -14,7 +14,10 @@
       "description": "Vorlage für neue Skills – zum Kopieren und Anpassen.",
       "version": "0.1.0",
       "category": "template",
-      "keywords": ["template", "example"]
+      "keywords": [
+        "template",
+        "example"
+      ]
     },
     {
       "name": "learn-by-building",
@@ -22,7 +25,12 @@
       "description": "Programmiersprache lernen, indem du eine Aufgabe selbst löst – Claude coacht, erklärt und reviewt, statt die Lösung zu schreiben.",
       "version": "0.4.0",
       "category": "learning",
-      "keywords": ["learning", "programming", "tutor", "coding"]
+      "keywords": [
+        "learning",
+        "programming",
+        "tutor",
+        "coding"
+      ]
     },
     {
       "name": "usage-band",
@@ -30,7 +38,25 @@
       "description": "Zeigt direkt über der Eingabe das 5-Stunden- und 7-Tage-Limit mit Soll-Strich und Hochrechnung, dazu Kontext, Prompt-Cache, letzten Turn und Session-Laufzeit.",
       "version": "0.2.0",
       "category": "productivity",
-      "keywords": ["usage", "rate-limit", "mod", "statusline"]
+      "keywords": [
+        "usage",
+        "rate-limit",
+        "mod",
+        "statusline"
+      ]
+    },
+    {
+      "name": "konnektoren",
+      "source": "./plugins/konnektoren",
+      "description": "Seitenleiste (/konnektoren) mit Schaltern, um Konnektoren (MCP-Server) pro Projekt mit einem Klick ein- und auszuschalten.",
+      "version": "0.1.0",
+      "category": "productivity",
+      "keywords": [
+        "mcp",
+        "connectors",
+        "mod",
+        "sidebar"
+      ]
     }
   ]
 }

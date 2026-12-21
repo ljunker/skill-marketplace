@@ -22,6 +22,7 @@ Updates holen:
 | `example-skill` | Vorlage für neue Skills |
 | `learn-by-building` | Programmiersprache anhand einer Aufgabe lernen – du schreibst den Code, Claude coacht. Fortschritt pro Sprache in `LEARNING.md`. |
 | `usage-band` | Mod: Zeile über der Eingabe mit 5h-/7d-Usage, Soll-Strich, Hochrechnung, Kontext, Prompt-Cache, letztem Turn und Session-Laufzeit. |
+| `konnektoren` | Mod: Seitenleiste per `/konnektoren`, in der sich Konnektoren (MCP-Server) pro Projekt mit einem Klick ein- und ausschalten lassen. |
 
 ### learn-by-building
 
@@ -47,6 +48,21 @@ Eine Mod (Hooks-Modul, kein Skill): Sie zeichnet direkt über der Eingabe eine Z
 - **Prompt-Cache**, Dauer und Tool-Aufrufe des **letzten Turns** und die **Laufzeit der Session**.
 
 Die Werte sind die echten Rate-Limit-Werte der Engine (nur mit Abo, ab der ersten Antwort einer Session). Tests: `claude plugin test plugins/usage-band`.
+
+### konnektoren
+
+```
+/plugin install konnektoren@ljunker-skills
+```
+
+Eine Mod (Hooks-Modul, kein Skill): `/konnektoren` öffnet eine Seitenleiste mit allen Konnektoren der Session, je mit einem Schiebeschalter.
+
+- **Ein Klick schaltet um.** Die Auswahl wird pro Projektordner gespeichert.
+- **Ausschalten** versteckt die Werkzeuge des Konnektors sofort vor Claude; in späteren Sessions im selben Projekt wird er gar nicht erst verbunden.
+- **Einschalten** verbindet ihn wieder; klappt das nicht (z. B. Anmeldung nötig), erscheint der Grund als Hinweis.
+- claude.ai-Konnektoren, die die Desktop-App unter einer internen Kennung durchreicht, werden mit Klarnamen angezeigt, soweit bekannt; die internen `ccd_…`-Server der App sind ausgeblendet.
+
+Tests: `claude plugin test plugins/konnektoren`.
 
 ## Aufbau
 
